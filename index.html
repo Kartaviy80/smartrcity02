@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Смарт Сіті Дніпро - Цифрове майбутнє міста</title>
+  <meta name="description" content="Офіційний портал цифрових послуг Дніпровської міської ради. Всі сервіси в одному місці.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --bg: #020617;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.1);
+      --text: #ffffff;
+      --text-muted: rgba(255,255,255,0.5);
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    a { color: inherit; text-decoration: none; }
+    
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+    
+    /* Animated Background */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: pulse 4s ease-in-out infinite;
+    }
+    
+    .glow-orb-1 {
+      top: -10%;
+      left: 20%;
+      width: 400px;
+      height: 400px;
+      background: rgba(34, 211, 238, 0.15);
+    }
+    
+    .glow-orb-2 {
+      bottom: -10%;
+      right: 20%;
+      width: 400px;
+      height: 400px;
+      background: rgba(168, 85, 247, 0.15);
+      animation-delay: 1s;
+    }
+    
+    .glow-orb-3 {
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: rgba(59, 130, 246, 0.08);
+      animation-delay: 2s;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      background: rgba(2, 6, 23, 0.8);
+    }
+    
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.125rem;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.3);
+    }
+    
+    .logo-text h1 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #fff, rgba(255,255,255,0.7));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .logo-text p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .header-nav { display: flex; }
+    }
+    
+    .header-link {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    
+    .header-link:hover { color: var(--cyan); }
+    
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .header-cta:hover {
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.3);
+      transform: translateY(-1px);
+    }
+    
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 0;
+    }
+    
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; }
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      color: var(--cyan);
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .hero-title { font-size: 3.5rem; }
+    }
+    
+    @media (min-width: 1024px) {
+      .hero-title { font-size: 4rem; }
+    }
+    
+    .hero-title-light {
+      background: linear-gradient(to right, #fff, rgba(255,255,255,0.5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero-title-gradient {
+      background: linear-gradient(to right, var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero-description {
+      font-size: 1.125rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 500px;
+      margin-bottom: 2rem;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.5rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #fff;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+      box-shadow: 0 12px 32px rgba(34, 211, 238, 0.3);
+      transform: translateY(-2px) scale(1.02);
+    }
+    
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.5rem;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    
+    .stat-item:nth-child(1) { animation-delay: 0s; }
+    .stat-item:nth-child(2) { animation-delay: 0.1s; }
+    .stat-item:nth-child(3) { animation-delay: 0.2s; }
+    .stat-item:nth-child(4) { animation-delay: 0.3s; }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.3);
+    }
+    
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+    }
+    
+    /* Main Content */
+    main {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 5rem;
+    }
+    
+    /* Search */
+    .search-container {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+    
+    .search-glow {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.2));
+      border-radius: 16px;
+      filter: blur(20px);
+    }
+    
+    .search-input-wrap {
+      position: relative;
+    }
+    
+    .search-icon {
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    
+    .search-input {
+      width: 100%;
+      height: 56px;
+      padding: 0 1.5rem 0 3.5rem;
+      border-radius: 16px;
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    
+    .search-input::placeholder { color: var(--text-muted); }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: rgba(34, 211, 238, 0.5);
+      box-shadow: 0 8px 32px rgba(34, 211, 238, 0.1);
+    }
+    
+    /* Section Title */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    
+    .section-title-bar {
+      width: 4px;
+      height: 32px;
+      border-radius: 4px;
+    }
+    
+    .section-title-bar.cyan {
+      background: linear-gradient(to bottom, var(--cyan), var(--blue));
+    }
+    
+    .section-title-bar.purple {
+      background: linear-gradient(to bottom, var(--purple), #ec4899);
+    }
+    
+    /* Categories */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    
+    @media (min-width: 640px) {
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (min-width: 1024px) {
+      .categories-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    
+    .category-card {
+      position: relative;
+      overflow: hidden;
+      padding: 1.5rem;
+      border-radius: 16px;
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: left;
+    }
+    
+    .category-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-4px);
+    }
+    
+    .category-card:hover .category-glow {
+      opacity: 0.4;
+    }
+    
+    .category-glow {
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.2;
+      transition: opacity 0.3s;
+    }
+    
+    .category-glow.blue { background: var(--blue); }
+    .category-glow.emerald { background: #10b981; }
+    .category-glow.rose { background: #f43f5e; }
+    .category-glow.amber { background: #f59e0b; }
+    .category-glow.violet { background: var(--purple); }
+    
+    .category-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    
+    .category-icon.blue { background: linear-gradient(135deg, #3b82f6, #22d3ee); box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3); }
+    .category-icon.emerald { background: linear-gradient(135deg, #10b981, #14b8a6); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
+    .category-icon.rose { background: linear-gradient(135deg, #f43f5e, #ec4899); box-shadow: 0 8px 24px rgba(244, 63, 94, 0.3); }
+    .category-icon.amber { background: linear-gradient(135deg, #f59e0b, #fb923c); box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3); }
+    .category-icon.violet { background: linear-gradient(135deg, #8b5cf6, #a855f7); box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3); }
+    
+    .category-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    
+    .category-count {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    
+    .category-arrow {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      color: rgba(255,255,255,0.3);
+      transition: all 0.3s;
+    }
+    
+    .category-card:hover .category-arrow {
+      color: rgba(255,255,255,0.7);
+      transform: translateX(4px);
+    }
+    
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    
+    @media (min-width: 768px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      padding: 1.25rem;
+      border-radius: 12px;
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    
+    .service-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(34, 211, 238, 0.3);
+      box-shadow: 0 8px 32px rgba(34, 211, 238, 0.1);
+    }
+    
+    .service-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    
+    .service-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      transition: color 0.2s;
+    }
+    
+    .service-card:hover .service-title {
+      color: var(--cyan);
+    }
+    
+    .service-platforms {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .platform-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.1);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    
+    .service-description {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .service-arrow {
+      color: rgba(255,255,255,0.2);
+      flex-shrink: 0;
+      transition: color 0.2s;
+    }
+    
+    .service-card:hover .service-arrow {
+      color: var(--cyan);
+    }
+    
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(20px);
+    }
+    
+    .footer-content {
+      padding: 3rem 0;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    
+    .footer-section h4 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: rgba(255,255,255,0.8);
+    }
+    
+    .footer-links a {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      transition: color 0.2s;
+    }
+    
+    .footer-links a:hover { color: var(--cyan); }
+    
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 768px) {
+      .footer-section:last-child { text-align: right; }
+      .footer-social { justify-content: flex-end; }
+    }
+    
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    
+    .social-link:hover {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+    }
+    
+    .footer-bottom {
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    
+    .footer-copyright {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-glow">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+            Цифрова трансформація
+          </div>
+          <h2 class="hero-title">
+            <span class="hero-title-light">Розумне місто</span><br>
+            <span class="hero-title-gradient">у вашому смартфоні</span>
+          </h2>
+          <p class="hero-description">
+            Всі міські сервіси Дніпра в одному місці. Швидко, зручно, цілодобово.
+          </p>
+          <div class="hero-buttons">
+            <a href="https://ednipro.dp.ua" target="_blank" class="btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+              Завантажити єДніпро
+            </a>
+            <a href="https://e-dem.dp.ua" target="_blank" class="btn-secondary">
+              Подати петицію
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <div class="stat-value">35</div>
+              <div class="stat-label">Цифрових сервісів</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="stat-value">1M+</div>
+              <div class="stat-label">Користувачів</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            </div>
+            <div>
+              <div class="stat-value">24/7</div>
+              <div class="stat-label">Підтримка</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <div class="stat-value">5</div>
+              <div class="stat-label">Категорій послуг</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      <!-- Search -->
+      <div class="search-container">
+        <div class="search-glow"></div>
+        <div class="search-input-wrap">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" class="search-input" placeholder="Знайти сервіс...">
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <h3 class="section-title">
+        <span class="section-title-bar cyan"></span>
+        Категорії послуг
+      </h3>
+      <div class="categories-grid">
+        <a href="#education" class="category-card">
+          <div class="category-glow blue"></div>
+          <div class="category-icon blue">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h4 class="category-title">Освіта</h4>
+          <p class="category-count">8 сервісів</p>
+          <svg class="category-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="#services" class="category-card">
+          <div class="category-glow emerald"></div>
+          <div class="category-icon emerald">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h4 class="category-title">Послуги</h4>
+          <p class="category-count">5 сервісів</p>
+          <svg class="category-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="#medicine" class="category-card">
+          <div class="category-glow rose"></div>
+          <div class="category-icon rose">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <h4 class="category-title">Медицина</h4>
+          <p class="category-count">3 сервісів</p>
+          <svg class="category-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="#transport" class="category-card">
+          <div class="category-glow amber"></div>
+          <div class="category-icon amber">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
+          </div>
+          <h4 class="category-title">Транспорт</h4>
+          <p class="category-count">6 сервісів</p>
+          <svg class="category-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="#other" class="category-card">
+          <div class="category-glow violet"></div>
+          <div class="category-icon violet">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+          </div>
+          <h4 class="category-title">Інше</h4>
+          <p class="category-count">5 сервісів</p>
+          <svg class="category-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
+
+      <!-- Services -->
+      <h3 class="section-title">
+        <span class="section-title-bar purple"></span>
+        Головні сервіси
+      </h3>
+      <div class="services-grid">
+        <a href="https://dniprorada.gov.ua" target="_blank" class="service-card">
+          <div class="service-header">
+            <div>
+              <h4 class="service-title">Дніпровська міська рада</h4>
+              <p class="service-description">Пошук та перегляд документів міської ради, доступ до відкритих даних</p>
+            </div>
+            <svg class="service-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </div>
+        </a>
+        <a href="https://ednipro.dp.ua" target="_blank" class="service-card">
+          <div class="service-header">
+            <div>
+              <h4 class="service-title">«єДніпро»</h4>
+              <div class="service-platforms">
+                <span class="platform-tag">Google Play</span>
+                <span class="platform-tag">App Store</span>
+              </div>
+              <p class="service-description">Єдиний міський мобільний додаток для мешканців Дніпра</p>
+            </div>
+            <svg class="service-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </div>
+        </a>
+        <a href="https://safecity.dp.ua" target="_blank" class="service-card">
+          <div class="service-header">
+            <div>
+              <h4 class="service-title">Безпечне місто</h4>
+              <p class="service-description">Ситуаційний центр 24/7, отримання відео з камер</p>
+            </div>
+            <svg class="service-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </div>
+        </a>
+        <a href="https://contact.dp.ua" target="_blank" class="service-card">
+          <div class="service-header">
+            <div>
+              <h4 class="service-title">Контакт-Центр м. Дніпра</h4>
+              <p class="service-description">Система приймання та обробки звернень громадян</p>
+            </div>
+            <svg class="service-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </div>
+        </a>
+        <a href="https://e-dem.dp.ua" target="_blank" class="service-card">
+          <div class="service-header">
+            <div>
+              <h4 class="service-title">E-DEM</h4>
+              <p class="service-description">Єдина система місцевих петицій. Платформа електронної демократії</p>
+            </div>
+            <svg class="service-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </div>
+        </a>
+        <a href="https://opendata.dniprorada.gov.ua" target="_blank" class="service-card">
+          <div class="service-header">
+            <div>
+              <h4 class="service-title">Портал відкритих даних</h4>
+              <p class="service-description">Вебпортал відкритих даних Дніпровської міської ради</p>
+            </div>
+            <svg class="service-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </div>
+        </a>
+        <a href="https://invest.dp.ua" target="_blank" class="service-card">
+          <div class="service-header">
+            <div>
+              <h4 class="service-title">Агенство розвитку м. Дніпра</h4>
+              <p class="service-description">Проєкти агентства, інвестиційні можливості</p>
+            </div>
+            <svg class="service-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </div>
+        </a>
+        <a href="https://session.dniprorada.gov.ua" target="_blank" class="service-card">
+          <div class="service-header">
+            <div>
+              <h4 class="service-title">Онлайн-реєстрація на сесію</h4>
+              <p class="service-description">Реєстрація на сесію Дніпровської міської ради</p>
+            </div>
+            <svg class="service-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </div>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background: #0f172a;">
+    <!-- Blue accent line -->
+    <div style="height: 4px; background: linear-gradient(to right, #3b82f6, #22d3ee, #3b82f6);"></div>
+    
+    <div class="container" style="padding: 2.5rem 1rem;">
+      <div class="footer-grid">
+        <!-- Logo & Name -->
+        <div class="footer-section">
+          <div class="footer-logo">
+            <div style="width: 48px; height: 48px; border-radius: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.25rem;">Д</div>
+            <span style="font-size: 1.25rem; font-weight: 700;">Дніпро</span>
+          </div>
+          <p class="footer-tagline" style="line-height: 1.6;">Дніпровська міська рада<br>офіційний вебсайт</p>
+        </div>
+        
+        <!-- Hotline -->
+        <div class="footer-section">
+          <h4 style="font-size: 0.875rem; letter-spacing: 0.05em;">ГАРЯЧА ЛІНІЯ</h4>
+          <p style="font-size: 0.75rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.75rem; line-height: 1.5;">
+            Цілодобова<br>
+            Єдина гаряча лінія<br>
+            для звернень громадян
+          </p>
+          <div style="font-size: 0.875rem; color: rgba(255,255,255,0.7); margin-bottom: 0.25rem;">
+            <a href="tel:+380567321212" style="color: inherit;">+380 (56) 732 12 12</a>
+            <span style="color: rgba(255,255,255,0.3); margin: 0 0.5rem;">·</span>
+            <a href="tel:+380957321212" style="color: inherit;">+380 (95) 732 12 12</a>
+          </div>
+          <div style="font-size: 0.875rem; color: rgba(255,255,255,0.7); margin-bottom: 0.75rem;">
+            <a href="tel:+380967321212" style="color: inherit;">+380 (96) 732 12 12</a>
+            <span style="color: rgba(255,255,255,0.3); margin: 0 0.5rem;">·</span>
+            <a href="tel:+380737321212" style="color: inherit;">+380 (73) 732 12 12</a>
+          </div>
+          <a href="mailto:zvernennya@dmr.dp.ua" style="font-size: 0.875rem; color: rgba(255,255,255,0.7);">zvernennya@dmr.dp.ua</a>
+        </div>
+        
+        <!-- Contacts -->
+        <div class="footer-section">
+          <h4 style="font-size: 0.875rem; letter-spacing: 0.05em;">КОНТАКТИ</h4>
+          <p style="font-size: 0.875rem; color: rgba(255,255,255,0.5); margin-bottom: 0.75rem; line-height: 1.5;">
+            49000, М. ДНІПРО,<br>
+            ПРОСП. ДМИТРА ЯВОРНИЦЬКОГО, 75
+          </p>
+          <div style="font-size: 0.875rem; color: rgba(255,255,255,0.7); margin-bottom: 1rem;">
+            <a href="mailto:office@dniprorada.gov.ua" style="display: block; color: inherit; margin-bottom: 0.25rem;">office@dniprorada.gov.ua</a>
+            <a href="mailto:office@dmr.dp.ua" style="display: block; color: inherit;">office@dmr.dp.ua</a>
+          </div>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/daborys.filatov" target="_blank" class="social-link" style="border-radius: 50%;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://twitter.com/Aborys" target="_blank" class="social-link" style="border-radius: 50%;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/borys_filatov" target="_blank" class="social-link" style="border-radius: 50%;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 Дніпровська міська рада. Всі права захищено.</p>
+    </div>
+  </footer>
+</body>
+</html>
